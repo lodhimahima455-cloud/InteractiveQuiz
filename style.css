@@ -242,6 +242,64 @@ color:white;
 
 }
 
+.review{
+
+
+padding:15px;
+
+margin:15px 0;
+
+border-radius:15px;
+
+text-align:left;
+
+
+}
+
+
+
+.correct{
+
+
+background:#d1fae5;
+
+border-left:6px solid green;
+
+
+}
+
+
+
+.wrong{
+
+
+background:#fee2e2;
+
+border-left:6px solid red;
+
+
+}
+
+
+
+.review h3{
+
+
+font-size:17px;
+
+margin-bottom:10px;
+
+
+}
+
+
+
+.review p{
+
+
+margin:5px;
+
+}
 
 
 

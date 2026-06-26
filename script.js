@@ -1,138 +1,90 @@
-
 const quizData = [
 
-
 {
-
 question:"What does HTML stand for?",
 
 options:[
-
 "Hyper Text Markup Language",
-
 "Home Tool Language",
-
 "High Text Machine Language",
-
 "Hyperlink Text Language"
-
 ],
 
 answer:"Hyper Text Markup Language"
 
-
 },
 
 
-
 {
-
 
 question:"Which language is used for styling?",
 
-
 options:[
-
 "HTML",
-
 "CSS",
-
 "Java",
-
 "Python"
-
 ],
-
 
 answer:"CSS"
 
-
 },
 
 
 
-
 {
-
 
 question:"Which keyword creates constant?",
 
-
 options:[
-
 "var",
-
 "let",
-
 "const",
-
 "define"
-
 ],
-
 
 answer:"const"
 
-
 },
 
 
 
-
 {
-
 
 question:"Which method selects ID?",
 
-
 options:[
-
 "querySelector",
-
 "getElementById",
-
 "getClass",
-
 "select"
-
 ],
 
-
 answer:"getElementById"
-
 
 },
 
 
 
-
 {
-
 
 question:"Which is JavaScript datatype?",
 
-
 options:[
-
 "number",
-
 "float",
-
 "decimal",
-
 "real"
-
 ],
-
 
 answer:"number"
 
-
 }
 
-
-
 ];
+
+
+
 
 
 const startBtn =
@@ -147,6 +99,7 @@ const quizScreen =
 document.getElementById("quiz-screen");
 
 
+
 const questionEl =
 document.getElementById("question");
 
@@ -157,9 +110,6 @@ document.querySelectorAll(".option-btn");
 
 const nextBtn =
 document.getElementById("next-btn");
-
-
-
 
 
 const progress =
@@ -176,17 +126,25 @@ document.getElementById("timer");
 
 let currentQuestion = 0;
 
-
 let score = 0;
-
 
 let selectedAnswer = "";
 
-
 let time = 30;
 
-
 let timerInterval;
+
+
+
+// store user answers
+
+let userAnswers = [];
+
+
+
+
+
+
 
 
 startBtn.addEventListener("click",()=>{
@@ -205,35 +163,38 @@ loadQuestion();
 
 
 
-function startTimer(){
 
+
+
+
+
+
+function startTimer(){
 
 
 clearInterval(timerInterval);
 
 
-
 time = 30;
 
 
-
-timer.innerText = time;
-
+timer.innerText=time;
 
 
 
-timerInterval = setInterval(()=>{
+
+timerInterval=setInterval(()=>{
 
 
 time--;
 
 
-timer.innerText = time;
+timer.innerText=time;
 
 
 
 
-if(time === 0){
+if(time===0){
 
 
 clearInterval(timerInterval);
@@ -243,7 +204,6 @@ nextQuestion();
 
 
 }
-
 
 
 },1000);
@@ -274,9 +234,9 @@ current.question;
 
 
 
-
 progress.innerText =
 `Question ${currentQuestion+1} of ${quizData.length}`;
+
 
 
 
@@ -296,13 +256,7 @@ button.classList.remove("selected");
 
 
 
-
-
-selectedAnswer = "";
-
-
-
-
+selectedAnswer="";
 
 
 
@@ -311,7 +265,6 @@ startTimer();
 
 
 }
-
 
 
 
@@ -359,7 +312,6 @@ button.innerText;
 
 
 
-
 nextBtn.addEventListener("click",()=>{
 
 
@@ -375,11 +327,16 @@ nextQuestion();
 
 
 
-
 function nextQuestion(){
 
 
 clearInterval(timerInterval);
+
+
+
+// save answer
+
+userAnswers.push(selectedAnswer);
 
 
 
@@ -435,6 +392,124 @@ function showResult(){
 
 
 
+let reviewHTML="";
+
+
+
+
+quizData.forEach((question,index)=>{
+
+
+
+let userAnswer =
+userAnswers[index];
+
+
+
+let correctAnswer =
+question.answer;
+
+
+
+
+
+if(userAnswer === correctAnswer){
+
+
+
+reviewHTML += `
+
+
+<div class="review correct">
+
+
+<h3>
+
+${index+1}. ${question.question}
+
+</h3>
+
+
+<p>
+
+Your Answer: ${userAnswer}
+
+</p>
+
+
+<p>
+
+✅ Correct
+
+</p>
+
+
+</div>
+
+
+
+`;
+
+
+
+}
+
+else{
+
+
+reviewHTML += `
+
+
+
+<div class="review wrong">
+
+
+<h3>
+
+${index+1}. ${question.question}
+
+</h3>
+
+
+<p>
+
+Your Answer: ${userAnswer || "Not Answered"}
+
+</p>
+
+
+<p>
+
+Correct Answer: ${correctAnswer}
+
+</p>
+
+
+
+❌ Wrong
+
+
+
+</div>
+
+
+
+`;
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+
 document.getElementById("quiz").innerHTML = `
 
 
@@ -447,9 +522,18 @@ document.getElementById("quiz").innerHTML = `
 </h2>
 
 
+
 <h2>
+
 Score : ${score}/${quizData.length}
+
 </h2>
+
+
+
+
+${reviewHTML}
+
 
 
 
@@ -464,15 +548,9 @@ Restart Quiz
 </div>
 
 
+
 `;
 
 
 
 }
-
-
-
-
-
-
-loadQuestion();
